@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Catcher Game</title>
+    <style>
+        /* This section makes the game look nice */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            background-color: #1a1a2e;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        #game-container {
+            border: 2px solid #4e4eef;
+            padding: 30px;
+            border-radius: 15px;
+            background-color: #16213e;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        button {
+            background-color: #e94560;
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.3s;
+        }
+
+        button:active {
+            transform: scale(0.95);
+            background-color: #ff2e63;
+        }
+
+        h1 { margin-bottom: 10px; }
+        p { font-size: 1.2rem; color: #0f3460; background: #fff; padding: 5px 15px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <div id="game-container">
+        <h1>Star Catcher</h1>
+        <p>Stars Caught: <span id="score">0</span></p>
+        <button onclick="catchStar()">Catch a Star! ✨</button>
+    </div>
+
+    <script>
+        // Simple game logic
+        let count = 0;
+        const scoreDisplay = document.getElementById('score');
+
+        function catchStar() {
+            count++;
+            scoreDisplay.innerText = count;
+            
+            // Add a little flavor text every 10 clicks
+            if (count % 10 === 0) {
+                console.log("You're a pro!");
+            }
+        }
+    </script>
+
+</body>
+</html>
